@@ -58,13 +58,16 @@ jobs:
           & $chrome --version
 
       
-      # (e) Launch the web application on IPv4 localhost:8000.
-      - name: Launch web application
+      
+      # (e) Launch the web application and run Selenium tests
+      # in the same step to keep the server alive during testing.
+      - name: Launch web application and run Selenium tests
         shell: powershell
         run: |
           $python = (Get-Command python).Source
           $log = "$env:RUNNER_TEMP\webserver.log"
           $errorLog = "$env:RUNNER_TEMP\webserver-error.log"
+          $testExitCode = 1
 
           $server = Start-Process `
             -FilePath $python `
@@ -84,38 +87,55 @@ jobs:
 
           Write-Host "Web server PID: $($server.Id)"
 
-          $ok = $false
+          try {
+            $ok = $false
 
-          for ($i = 0; $i -lt 20 -and -not $ok; $i++) {
-            Start-Sleep -Seconds 1
+            for ($i = 0; $i -lt 20 -and -not $ok; $i++) {
+              Start-Sleep -Seconds 1
 
-            if ($server.HasExited) {
-              Write-Host "Web server exited unexpectedly."
-              break
-            }
+              if ($server.HasExited) {
+                Write-Host "Web server exited unexpectedly."
+                break
+              }
 
-            try {
-              $r = Invoke-WebRequest `
-                -Uri "http://127.0.0.1:8000/" `
-                -UseBasicParsing
+              try {
+                $r = Invoke-WebRequest `
+                  -Uri "http://127.0.0.1:8000/" `
+                  -UseBasicParsing
 
-              if ($r.StatusCode -eq 200) {
-                $ok = $true
+                if ($r.StatusCode -eq 200) {
+                  $ok = $true
+                }
+              }
+              catch {
+                Write-Host "Waiting for web server..."
               }
             }
-            catch {
-              Write-Host "Waiting for web server..."
+
+            if (-not $ok) {
+              Write-Host "Web server output:"
+              if (Test-Path $log) { Get-Content $log }
+              if (Test-Path $errorLog) { Get-Content $errorLog }
+              throw "Web application did not start."
+            }
+
+            Write-Host "Web application is running successfully."
+
+            $env:APP_URL = "http://127.0.0.1:8000/"
+            $env:HEADLESS = "1"
+            $env:CHROME_BINARY = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+            python tests/test_script.py
+            $testExitCode = $LASTEXITCODE
+          }
+          finally {
+            if ($server -and -not $server.HasExited) {
+              Write-Host "Stopping web server..."
+              Stop-Process -Id $server.Id -Force
             }
           }
 
-          if (-not $ok) {
-            Write-Host "Web server output:"
-            if (Test-Path $log) { Get-Content $log }
-            if (Test-Path $errorLog) { Get-Content $errorLog }
-            throw "Web application did not start on 127.0.0.1:8000"
-          }
-
-          Write-Host "Web application is running successfully."
+          exit $testExitCode
 
 
       # (f) Execute the Selenium test suite in headless mode. The script is
@@ -124,7 +144,7 @@ jobs:
       - name: Run Selenium test suite
         shell: powershell
         env:
-          APP_URL: http://127.0.0.1:8000/
+          APP_URL: http://localhost:8000/
           HEADLESS: "1"
           CHROME_BINARY: C:\Program Files\Google\Chrome\Application\chrome.exe
         run: python tests/test_script.py
