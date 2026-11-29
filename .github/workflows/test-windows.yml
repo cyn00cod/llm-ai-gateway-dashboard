@@ -57,25 +57,66 @@ jobs:
           }
           & $chrome --version
 
-      # (e) Launch the web application on localhost:8000.
-      #     Windows has no bash "&" background operator, so the Python HTTP
-      #     server is launched with Start-Process (PassThru keeps the process
-      #     handle) and we poll the port until it answers.
+      
+      # (e) Launch the web application on IPv4 localhost:8000.
       - name: Launch web application
         shell: powershell
         run: |
-          $server = Start-Process -FilePath python -ArgumentList '-m','http.server','8000','--directory','webapp' -PassThru -NoNewWindow
-          Write-Host "Web server started with PID $($server.Id)"
-          Start-Sleep -Seconds 3
+          $python = (Get-Command python).Source
+          $log = "$env:RUNNER_TEMP\webserver.log"
+          $errorLog = "$env:RUNNER_TEMP\webserver-error.log"
+
+          $server = Start-Process `
+            -FilePath $python `
+            -ArgumentList @(
+              '-m',
+              'http.server',
+              '8000',
+              '--directory',
+              "$env:GITHUB_WORKSPACE\webapp",
+              '--bind',
+              '127.0.0.1'
+            ) `
+            -WorkingDirectory $env:GITHUB_WORKSPACE `
+            -PassThru `
+            -RedirectStandardOutput $log `
+            -RedirectStandardError $errorLog
+
+          Write-Host "Web server PID: $($server.Id)"
+
           $ok = $false
-          for ($i = 0; $i -lt 10 -and -not $ok; $i++) {
+
+          for ($i = 0; $i -lt 20 -and -not $ok; $i++) {
+            Start-Sleep -Seconds 1
+
+            if ($server.HasExited) {
+              Write-Host "Web server exited unexpectedly."
+              break
+            }
+
             try {
-              $r = Invoke-WebRequest -Uri "http://localhost:8000/" -UseBasicParsing
-              if ($r.StatusCode -eq 200) { $ok = $true }
-            } catch { Start-Sleep -Seconds 1 }
+              $r = Invoke-WebRequest `
+                -Uri "http://127.0.0.1:8000/" `
+                -UseBasicParsing
+
+              if ($r.StatusCode -eq 200) {
+                $ok = $true
+              }
+            }
+            catch {
+              Write-Host "Waiting for web server..."
+            }
           }
-          if (-not $ok) { throw "Web application did not answer on localhost:8000" }
-          Write-Host "Web application is up (HTTP 200)."
+
+          if (-not $ok) {
+            Write-Host "Web server output:"
+            if (Test-Path $log) { Get-Content $log }
+            if (Test-Path $errorLog) { Get-Content $errorLog }
+            throw "Web application did not start on 127.0.0.1:8000"
+          }
+
+          Write-Host "Web application is running successfully."
+
 
       # (f) Execute the Selenium test suite in headless mode. The script is
       #     unchanged from the local/Ubuntu runs - only the environment
@@ -83,7 +124,7 @@ jobs:
       - name: Run Selenium test suite
         shell: powershell
         env:
-          APP_URL: http://localhost:8000/
+          APP_URL: http://127.0.0.1:8000/
           HEADLESS: "1"
           CHROME_BINARY: C:\Program Files\Google\Chrome\Application\chrome.exe
         run: python tests/test_script.py
