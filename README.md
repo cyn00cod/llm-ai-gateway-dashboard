@@ -1,15 +1,12 @@
 # LLM Gateway - SWE30009 Software Testing & Reliability Project
 
-Data-driven Selenium test automation for the **LLM Gateway** - an LLM AI
-Gateway Dashboard (8 models, 6% SST, batch API 50% discount) - extended into an
-industry-style CI pipeline with cross-platform testing and automated HTML
-reporting.
+A web-based dashboard for calculating LLM model usage costs across eight AI models. The application supports usage-based billing, a 50% Batch API discount, and 6% Sales and Service Tax (SST).
 
-[![Selenium Tests (Ubuntu)](https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME/actions/workflows/test-ubuntu.yml/badge.svg)](https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME/actions/workflows/test-ubuntu.yml)
-[![Selenium Tests (Windows)](https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME/actions/workflows/test-windows.yml/badge.svg)](https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME/actions/workflows/test-windows.yml)
+This project also includes data-driven Selenium functional testing using CSV test cases, with cross-platform automation through GitHub Actions and automated HTML test reporting.
 
-> **Setup:** replace `YOUR-GITHUB-USERNAME` and `YOUR-REPO-NAME` above with your
-> actual GitHub username and repository name so the status badges render.
+[![Selenium Tests (Ubuntu)](https://github.com/cyn00cod/llm-ai-gateway-dashboard/actions/workflows/test-ubuntu.yml/badge.svg)](https://github.com/cyn00cod/llm-ai-gateway-dashboard/actions/workflows/test-ubuntu.yml)
+
+[![Selenium Tests (Windows)](https://github.com/cyn00cod/llm-ai-gateway-dashboard/actions/workflows/test-windows.yml/badge.svg)](https://github.com/cyn00cod/llm-ai-gateway-dashboard/actions/workflows/test-windows.yml)
 
 ## Repository structure
 
