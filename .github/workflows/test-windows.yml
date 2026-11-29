@@ -1,0 +1,106 @@
+# =============================================================================
+# Extension Task 2 - Cross-Platform Compatibility Analysis (Windows)
+# -----------------------------------------------------------------------------
+# Runs the SAME Selenium suite and web application on a Windows runner so the
+# behaviour and performance can be compared with the Ubuntu pipeline.
+#
+#   Trigger : workflow_dispatch (manual execution only)
+#   Timeout : 30 minutes
+#   Runner  : windows-latest
+#
+# Windows-specific adaptations (differences from test-ubuntu.yml):
+#   1. Shell: PowerShell (the default shell on Windows runners).
+#   2. Background process: bash "&" is not available, so the web server is
+#      started asynchronously with Start-Process, followed by Start-Sleep
+#      and an Invoke-WebRequest sanity check.
+#   3. Browser: Google Chrome is installed via Chocolatey when it is not
+#      already present; Selenium Manager downloads the matching ChromeDriver.
+# =============================================================================
+name: Selenium Tests (Windows)
+
+on:
+  workflow_dispatch:      # manual trigger only - run from the Actions tab
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30   # hard limit so a stalled job cannot waste resources
+
+    steps:
+      # (a) Check out the repository code
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # (b) Set up a known Python version (same as the Ubuntu pipeline)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # (c) Install the Python dependencies (Selenium) from requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # (d) Ensure the browser and WebDriver are available. windows-latest
+      #     images normally include Google Chrome; if it is missing we install
+      #     the stable build with Chocolatey. Selenium Manager (bundled with
+      #     Selenium 4) automatically downloads the matching ChromeDriver.
+      - name: Verify Chrome availability
+        shell: powershell
+        run: |
+          $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          if (-Not (Test-Path $chrome)) {
+            Write-Host "Chrome not found - installing via Chocolatey..."
+            choco install googlechrome -y
+          }
+          & $chrome --version
+
+      # (e) Launch the web application on localhost:8000.
+      #     Windows has no bash "&" background operator, so the Python HTTP
+      #     server is launched with Start-Process (PassThru keeps the process
+      #     handle) and we poll the port until it answers.
+      - name: Launch web application
+        shell: powershell
+        run: |
+          $server = Start-Process -FilePath python -ArgumentList '-m','http.server','8000','--directory','webapp' -PassThru -NoNewWindow
+          Write-Host "Web server started with PID $($server.Id)"
+          Start-Sleep -Seconds 3
+          $ok = $false
+          for ($i = 0; $i -lt 10 -and -not $ok; $i++) {
+            try {
+              $r = Invoke-WebRequest -Uri "http://localhost:8000/" -UseBasicParsing
+              if ($r.StatusCode -eq 200) { $ok = $true }
+            } catch { Start-Sleep -Seconds 1 }
+          }
+          if (-not $ok) { throw "Web application did not answer on localhost:8000" }
+          Write-Host "Web application is up (HTTP 200)."
+
+      # (f) Execute the Selenium test suite in headless mode. The script is
+      #     unchanged from the local/Ubuntu runs - only the environment
+      #     variables differ, which demonstrates the portability of the suite.
+      - name: Run Selenium test suite
+        shell: powershell
+        env:
+          APP_URL: http://localhost:8000/
+          HEADLESS: "1"
+          CHROME_BINARY: C:\Program Files\Google\Chrome\Application\chrome.exe
+        run: python tests/test_script.py
+
+      # Extension Task 3: build the visual HTML report from the JSON results
+      - name: Generate HTML test report
+        if: always()
+        shell: powershell
+        run: python tests/generate_report.py
+
+      # Upload the report (and per-test screenshots) as a build artifact
+      - name: Upload test report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-windows
+          path: |
+            tests/report/test-report.html
+            tests/screenshots/*.png
+          retention-days: 30

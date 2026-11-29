@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-11-29 14:03:09",
+  "app_url": "http://localhost:8000/",
+  "results": [
+    {
+      "test_case": "TC01",
+      "expected": "2.65",
+      "actual": "2.65",
+      "status": "PASS",
+      "duration_sec": 1.89,
+      "error": "",
+      "screenshot": "TC01_PASS.png"
+    },
+    {
+      "test_case": "TC02",
+      "expected": "4.77",
+      "actual": "4.77",
+      "status": "PASS",
+      "duration_sec": 1.97,
+      "error": "",
+      "screenshot": "TC02_PASS.png"
+    },
+    {
+      "test_case": "TC03",
+      "expected": "5.38",
+      "actual": "5.38",
+      "status": "PASS",
+      "duration_sec": 1.68,
+      "error": "",
+      "screenshot": "TC03_PASS.png"
+    },
+    {
+      "test_case": "TC04",
+      "expected": "0.00",
+      "actual": "0.00",
+      "status": "PASS",
+      "duration_sec": 1.71,
+      "error": "",
+      "screenshot": "TC04_PASS.png"
+    },
+    {
+      "test_case": "TC05",
+      "expected": "7.98",
+      "actual": "7.98",
+      "status": "PASS",
+      "duration_sec": 1.7,
+      "error": "",
+      "screenshot": "TC05_PASS.png"
+    },
+    {
+      "test_case": "TC06",
+      "expected": "3.99",
+      "actual": "3.99",
+      "status": "PASS",
+      "duration_sec": 2.19,
+      "error": "",
+      "screenshot": "TC06_PASS.png"
+    },
+    {
+      "test_case": "TC07",
+      "expected": "53.64",
+      "actual": "53.64",
+      "status": "PASS",
+      "duration_sec": 1.7,
+      "error": "",
+      "screenshot": "TC07_PASS.png"
+    },
+    {
+      "test_case": "TC08",
+      "expected": "6.82",
+      "actual": "6.82",
+      "status": "PASS",
+      "duration_sec": 2.06,
+      "error": "",
+      "screenshot": "TC08_PASS.png"
+    },
+    {
+      "test_case": "TC09",
+      "expected": "1.47",
+      "actual": "1.47",
+      "status": "PASS",
+      "duration_sec": 1.71,
+      "error": "",
+      "screenshot": "TC09_PASS.png"
+    },
+    {
+      "test_case": "TC10",
+      "expected": "1325.00",
+      "actual": "1325.00",
+      "status": "PASS",
+      "duration_sec": 1.69,
+      "error": "",
+      "screenshot": "TC10_PASS.png"
+    }
+  ],
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "crashed": 0
+}

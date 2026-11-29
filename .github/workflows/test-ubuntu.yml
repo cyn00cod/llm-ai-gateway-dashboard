@@ -1,0 +1,87 @@
+# =============================================================================
+# Extension Task 1 - CI Pipeline (Ubuntu)
+# -----------------------------------------------------------------------------
+# Automates the Selenium functional test suite on a cloud-hosted Linux runner.
+#
+#   Trigger : workflow_dispatch (manual execution only, to conserve resources)
+#   Timeout : 30 minutes (terminates stalled jobs automatically)
+#   Runner  : ubuntu-latest
+#
+# Key steps:
+#   a) Check out the repository code
+#   b) Set up Python
+#   c) Install dependencies from requirements.txt
+#   d) Ensure Chrome browser + matching WebDriver are available
+#   e) Launch the web server hosting the LLM Gateway dashboard
+#   f) Execute the Python test script (reads CSV, runs all 10 test cases,
+#      collects results), generate the HTML report, upload it as an artifact
+# =============================================================================
+name: Selenium Tests (Ubuntu)
+
+on:
+  workflow_dispatch:      # manual trigger only - run from the Actions tab
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30   # hard limit so a stalled job cannot waste resources
+
+    steps:
+      # (a) Check out the repository code
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # (b) Set up a known Python version
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # (c) Install the Python dependencies (Selenium) from requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # (d) Ensure the browser and WebDriver are available.
+      #     ubuntu-latest ships with Google Chrome pre-installed at
+      #     /usr/bin/google-chrome. Selenium Manager (bundled with Selenium 4)
+      #     automatically downloads the matching ChromeDriver at runtime,
+      #     so no manual driver installation is needed.
+      - name: Verify Chrome availability
+        run: |
+          google-chrome --version || (sudo apt-get update && sudo apt-get install -y google-chrome-stable)
+          google-chrome --version
+
+      # (e) Launch the web server. The dashboard is pure HTML/CSS/JS, so the
+      #     lightweight Python HTTP server is sufficient (port 8000).
+      - name: Launch web application
+        run: |
+          python3 -m http.server 8000 --directory webapp &
+          sleep 2                       # give the server time to bind the port
+          curl -I http://localhost:8000/   # sanity check: page must answer 200
+
+      # (f) Execute the Selenium test script against the running dashboard.
+      #     HEADLESS=1 runs Chrome without a GUI (mandatory on cloud runners).
+      - name: Run Selenium test suite
+        env:
+          APP_URL: http://localhost:8000/
+          HEADLESS: "1"
+          CHROME_BINARY: /usr/bin/google-chrome
+        run: python tests/test_script.py
+
+      # Extension Task 3: build the visual HTML report from the JSON results
+      - name: Generate HTML test report
+        if: always()                    # produce the report even if tests failed
+        run: python tests/generate_report.py
+
+      # Upload the report (and per-test screenshots) as a build artifact
+      - name: Upload test report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-ubuntu
+          path: |
+            tests/report/test-report.html
+            tests/screenshots/*.png
+          retention-days: 30

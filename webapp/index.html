@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Gateway - AI Gateway Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div>
+          <h1>LLM Gateway</h1>
+          <p>AI Gateway Dashboard - Monitor and calculate your AI model usage</p>
+        </div>
+      </div>
+      <div class="status"><span class="dot" aria-hidden="true"></span>System Operational</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="stats" aria-label="Overview">
+      <div class="stat">
+        <span class="stat-label">Available Models</span>
+        <span class="stat-value" id="statModels">8</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Models Used</span>
+        <span class="stat-value" id="statUsed">0</span>
+      </div>
+      <div class="stat stat-accent">
+        <span class="stat-label">Estimated Total</span>
+        <span class="stat-value cyan" id="statTotal">$0.00</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Model Usage</h2>
+      <p class="note">
+        Enter the total usage of each model in millions of tokens (2.5 = 2,500,000 tokens).
+        Tick Batch API on a row to apply a 50% discount to that model's charge.
+        Prices are illustrative per 1M tokens.
+      </p>
+
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Model</th>
+                <th>Provider</th>
+                <th class="num">Price (USD / 1M)</th>
+                <th class="num">Usage (M tokens)</th>
+                <th class="center">Batch API</th>
+                <th class="num">Est. Cost</th>
+              </tr>
+            </thead>
+            <tbody id="modelBody">
+              <!-- rows are rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="calculateBtn" name="calculate_button">Calculate Bill</button>
+        <button type="button" id="resetBtn" name="reset_button" class="ghost">Reset</button>
+      </div>
+    </section>
+
+    <section id="summaryPanel" hidden>
+      <h2>Billing Summary</h2>
+      <p class="note" id="summaryMeta"></p>
+
+      <div class="summary-grid">
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Provider</th>
+                  <th class="num">Usage (M tokens)</th>
+                  <th class="num">Unit Price (/1M)</th>
+                  <th class="num">Cost (USD)</th>
+                </tr>
+              </thead>
+              <tbody id="summaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card totals-card">
+          <table class="totals">
+            <tr>
+              <td>Subtotal</td>
+              <td class="num" id="subtotalVal">$0.00</td>
+            </tr>
+            <tr id="discountRow">
+              <td>Batch API Discount (50%)</td>
+              <td class="num" id="discountVal">-$0.00</td>
+            </tr>
+            <tr>
+              <td>SST (6%)</td>
+              <td class="num" id="sstVal">$0.00</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Amount to Pay</td>
+              <td class="num cyan" id="totalVal">$0.00</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      LLM Gateway &copy; 2026 - prices are indicative per 1M tokens. SST is applied at 6%.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

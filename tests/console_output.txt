@@ -1,0 +1,102 @@
+Loaded 10 test cases from test_cases.csv
+Target web application: http://localhost:8000/
+
+==============================================================
+ RUNNING TEST CASE #1: TC01
+==============================================================
+ Expected total : 2.65
+ Actual total   : 2.65
+ RESULT: PASS - TC01 bill matches the expected value
+ Screenshot saved: TC01_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #2: TC02
+==============================================================
+ Expected total : 4.77
+ Actual total   : 4.77
+ RESULT: PASS - TC02 bill matches the expected value
+ Screenshot saved: TC02_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #3: TC03
+==============================================================
+ Expected total : 5.38
+ Actual total   : 5.38
+ RESULT: PASS - TC03 bill matches the expected value
+ Screenshot saved: TC03_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #4: TC04
+==============================================================
+ Expected total : 0.00
+ Actual total   : 0.00
+ RESULT: PASS - TC04 bill matches the expected value
+ Screenshot saved: TC04_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #5: TC05
+==============================================================
+ Expected total : 7.98
+ Actual total   : 7.98
+ RESULT: PASS - TC05 bill matches the expected value
+ Screenshot saved: TC05_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #6: TC06
+==============================================================
+ Expected total : 3.99
+ Actual total   : 3.99
+ RESULT: PASS - TC06 bill matches the expected value
+ Screenshot saved: TC06_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #7: TC07
+==============================================================
+ Expected total : 53.64
+ Actual total   : 53.64
+ RESULT: PASS - TC07 bill matches the expected value
+ Screenshot saved: TC07_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #8: TC08
+==============================================================
+ Expected total : 6.82
+ Actual total   : 6.82
+ RESULT: PASS - TC08 bill matches the expected value
+ Screenshot saved: TC08_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #9: TC09
+==============================================================
+ Expected total : 1.47
+ Actual total   : 1.47
+ RESULT: PASS - TC09 bill matches the expected value
+ Screenshot saved: TC09_PASS.png
+
+==============================================================
+ RUNNING TEST CASE #10: TC10
+==============================================================
+ Expected total : 1325.00
+ Actual total   : 1325.00
+ RESULT: PASS - TC10 bill matches the expected value
+ Screenshot saved: TC10_PASS.png
+
+==============================================================
+ TEST SUITE SUMMARY
+==============================================================
+ Test Case     Expected      Actual  Time (s)   Status
+ ----------------------------------------------------------
+ TC01              2.65        2.65      1.84   PASS
+ TC02              4.77        4.77      1.88   PASS
+ TC03              5.38        5.38      1.62   PASS
+ TC04              0.00        0.00      1.66   PASS
+ TC05              7.98        7.98      1.61   PASS
+ TC06              3.99        3.99      1.87   PASS
+ TC07             53.64       53.64      1.63   PASS
+ TC08              6.82        6.82      1.87   PASS
+ TC09              1.47        1.47      1.63   PASS
+ TC10           1325.00     1325.00      1.61   PASS
+ ----------------------------------------------------------
+ Total: 10 | PASS: 10 | FAIL: 0 | CRASH: 0
+ Pass rate: 10/10
+ JSON results written to /home/z/my-project/project/tests/screenshots/test_report.json

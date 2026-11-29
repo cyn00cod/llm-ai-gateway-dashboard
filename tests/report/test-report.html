@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LLM Gateway - Selenium Test Report</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background:#f3f5fb; color:#1c2333; margin:0; padding:32px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 2px; }
+  .sub { color:#5b6478; font-size:14px; margin-bottom:22px; }
+  .banner { border-left:6px solid #16a34a; background:#fff; border-radius:10px; padding:16px 20px;
+             box-shadow:0 6px 18px rgba(28,35,51,.08); margin-bottom:22px; }
+  .banner b { color:#16a34a; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+  .card { background:#fff; border-radius:12px; padding:14px 22px; min-width:120px; box-shadow:0 6px 18px rgba(28,35,51,.08); }
+  .card-num { font-size:26px; font-weight:800; }
+  .card-label { font-size:12px; color:#5b6478; text-transform:uppercase; letter-spacing:.5px; }
+  section { background:#fff; border-radius:12px; padding:18px 22px; box-shadow:0 6px 18px rgba(28,35,51,.08); margin-bottom:22px; }
+  h2 { font-size:16px; margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; background:#f1f4fb; color:#5b6478; text-transform:uppercase; font-size:11.5px;
+        letter-spacing:.4px; padding:8px 10px; }
+  td { padding:9px 10px; border-bottom:1px solid #e3e7f2; }
+  td.mono { font-family:Consolas, monospace; }
+  td.reason { color:#5b6478; font-size:13px; }
+  .chip { color:#fff; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 10px; }
+  .chart { overflow-x:auto; }
+  footer { color:#5b6478; font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LLM Gateway - Selenium Test Report</h1>
+  <div class="sub">Generated automatically by generate_report.py - 2026-11-29 04:33:13 - target: http://localhost:8000/</div>
+
+  <div class="banner">Overall result: <b>ALL 10 TESTS PASSED</b>
+  - pass rate 100% (10/10).</div>
+
+  <div class="cards">
+    <div class="card"><div class="card-num" style="color:#1c2333">10</div><div class="card-label">Total tests</div></div>
+    <div class="card"><div class="card-num" style="color:#16a34a">10</div><div class="card-label">Passed</div></div>
+    <div class="card"><div class="card-num" style="color:#dc2626">0</div><div class="card-label">Failed</div></div>
+    <div class="card"><div class="card-num" style="color:#d97706">0</div><div class="card-label">Crashed</div></div>
+  </div>
+
+  <section class="chart"><svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img" aria-label="Execution time per test case"><text x="90" y="24" font-size="13" fill="#475069" font-family="Segoe UI, Arial, sans-serif">Execution time per test case (seconds)</text><text x="80" y="55" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC01</text><rect x="90" y="43" width="479" height="18" rx="4" fill="#16a34a"/><text x="577" y="56" font-size="12" fill="#475069" font-family="Consolas, monospace">1.90s</text><text x="80" y="85" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC02</text><rect x="90" y="73" width="499" height="18" rx="4" fill="#16a34a"/><text x="597" y="86" font-size="12" fill="#475069" font-family="Consolas, monospace">1.98s</text><text x="80" y="115" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC03</text><rect x="90" y="103" width="436" height="18" rx="4" fill="#16a34a"/><text x="534" y="116" font-size="12" fill="#475069" font-family="Consolas, monospace">1.73s</text><text x="80" y="145" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC04</text><rect x="90" y="133" width="424" height="18" rx="4" fill="#16a34a"/><text x="522" y="146" font-size="12" fill="#475069" font-family="Consolas, monospace">1.68s</text><text x="80" y="175" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC05</text><rect x="90" y="163" width="426" height="18" rx="4" fill="#16a34a"/><text x="524" y="176" font-size="12" fill="#475069" font-family="Consolas, monospace">1.69s</text><text x="80" y="205" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC06</text><rect x="90" y="193" width="590" height="18" rx="4" fill="#16a34a"/><text x="688" y="206" font-size="12" fill="#475069" font-family="Consolas, monospace">2.34s</text><text x="80" y="235" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC07</text><rect x="90" y="223" width="434" height="18" rx="4" fill="#16a34a"/><text x="532" y="236" font-size="12" fill="#475069" font-family="Consolas, monospace">1.72s</text><text x="80" y="265" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC08</text><rect x="90" y="253" width="522" height="18" rx="4" fill="#16a34a"/><text x="620" y="266" font-size="12" fill="#475069" font-family="Consolas, monospace">2.07s</text><text x="80" y="295" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC09</text><rect x="90" y="283" width="434" height="18" rx="4" fill="#16a34a"/><text x="532" y="296" font-size="12" fill="#475069" font-family="Consolas, monospace">1.72s</text><text x="80" y="325" font-size="12" text-anchor="end" fill="#1c2333" font-family="Consolas, monospace">TC10</text><rect x="90" y="313" width="426" height="18" rx="4" fill="#16a34a"/><text x="524" y="326" font-size="12" fill="#475069" font-family="Consolas, monospace">1.69s</text></svg></section>
+
+  <section>
+    <h2>Detailed results</h2>
+    <table>
+      <thead><tr><th>Test case</th><th>Expected (USD)</th><th>Actual (USD)</th><th>Time</th><th>Status</th><th>Failure reason</th></tr></thead>
+      <tbody><tr style="background:#f0fdf4"><td class="mono">TC01</td><td class="mono">2.65</td><td class="mono">2.65</td><td>1.90s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC02</td><td class="mono">4.77</td><td class="mono">4.77</td><td>1.98s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC03</td><td class="mono">5.38</td><td class="mono">5.38</td><td>1.73s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC04</td><td class="mono">0.00</td><td class="mono">0.00</td><td>1.68s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC05</td><td class="mono">7.98</td><td class="mono">7.98</td><td>1.69s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC06</td><td class="mono">3.99</td><td class="mono">3.99</td><td>2.34s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC07</td><td class="mono">53.64</td><td class="mono">53.64</td><td>1.72s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC08</td><td class="mono">6.82</td><td class="mono">6.82</td><td>2.07s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC09</td><td class="mono">1.47</td><td class="mono">1.47</td><td>1.72s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr><tr style="background:#f0fdf4"><td class="mono">TC10</td><td class="mono">1325.00</td><td class="mono">1325.00</td><td>1.69s</td><td><span class="chip" style="background:#16a34a">PASS</span></td><td class="reason">-</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>Artifacts uploaded automatically by the GitHub Actions workflow (actions/upload-artifact).</footer>
+</div>
+</body>
+</html>
