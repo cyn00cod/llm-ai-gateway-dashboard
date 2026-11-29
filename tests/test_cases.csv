@@ -1,5 +1,4 @@
-test_case,u1_gpt51,u2_gpt51mini,u3_sonnet45,u4_haiku45,u5_gemini25pro,
-u6_gemini25flash,u7_deepseek32,u8_llama4,batch_api,expected_total_usd
+test_case,u1_gpt51,u2_gpt51mini,u3_sonnet45,u4_haiku45,u5_gemini25pro,u6_gemini25flash,u7_deepseek32,u8_llama4,batch_api,expected_total_usd
 TC01,2,0,0,0,0,0,0,0,0,2.65
 TC02,0,0,3,0,0,0,0,0,1,4.77
 TC03,1.5,0,0,2,0,4,0,0,0,5.38
